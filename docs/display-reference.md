@@ -93,8 +93,8 @@ Releasing the magnet while `BT_DOT_FAST` → returns to `BT_DOT_OFF`. Short hold
 |---|---|---|
 | LEFT tap | Record tap (starts 3s combo window) | Sets up combo |
 | RIGHT tap | Record tap (starts 3s combo window) | Sets up combo |
-| LEFT hold 2s | Cycle telemetry display mode | Simple hold, no combo required |
-| RIGHT hold 2s | Reserved — no action | Was: cycle display |
+| LEFT hold 2s | Lock the remote | Simple hold, no combo required. No lock when `no_lock`=1. While FM is armed it steps the FM mode instead (F1→F2→F3→F0, F0 disarms). Unlock: LEFT hold, then squeeze the throttle |
+| RIGHT hold 2s | Cycle telemetry display mode | Simple hold, no combo required |
 | RIGHT tap → LEFT hold 5s | Arm RTM (Return-to-Me) | Requires gps_en=1 and rtm_enabled=1 |
 | LEFT tap → RIGHT hold 5s | Cycle FM mode (F0→F1→F2→F3) | Requires gps_en=1 and fm_override_enabled=1 |
 | Boot: hold RIGHT | Pairing mode | RIGHT toggle held at boot (no throttle) enters pairing; RIGHT + throttle = wipe SPIFFS |
@@ -105,9 +105,11 @@ Releasing the magnet while `BT_DOT_FAST` → returns to `BT_DOT_OFF`. Short hold
 - Throttle must be at 0 for long-press actions to fire.
 - Tap window: 3s (`COMBO_WINDOW_MS`). Tap must occur before the hold begins.
 
-## Display Modes (LEFT toggle hold 2s cycles through)
+## Display Modes (RIGHT toggle hold 2s cycles through)
 
 Cycle is `DISPLAY_MODE_COUNT = 7`. Modes with unavailable data (sentinel `0xFF`) are skipped automatically — `cycleDisplayMode()` loops until it finds an available mode.
+
+In `throttle_mode` 1 (no gears) a short press of either toggle also steps through the modes: RIGHT forward, LEFT back. Without VESC UART telemetry only `tH`, `5P` and `Ub` appear (`5P` on an RX GPS speed source needs a fix).
 
 | # | Code | Full name | Shows | Available when |
 |---|---|---|---|---|
